@@ -6,7 +6,7 @@ The Maven plugin has every launcher binary bundled, so an app's build needs no n
 <plugin>
   <groupId>cz.bliksoft.java</groupId>
   <artifactId>bsnative-launcher-maven-plugin</artifactId>
-  <version>0.3.0</version>
+  <version>0.3.1</version>
   <executions>
     <execution>
       <goals><goal>copy</goal></goals>
