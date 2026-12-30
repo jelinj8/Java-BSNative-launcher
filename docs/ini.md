@@ -5,7 +5,7 @@ The launcher reads `<its own name>.ini` from its own folder, leaving out any `.e
 | Key | Required | Meaning |
 |---|---|---|
 | `main-class` | Yes | The class with `public static void main(String[])` |
-| `classpath` | Yes | Jars or folders. Repeatable, or separated by `;`. `lib/*` means every `.jar` in `lib`, sorted by name |
+| `classpath` | Yes | Jars or folders. Repeatable, or separated by `;`. `lib/*` means every `.jar` in `lib`, sorted by name; a folder without jars adds nothing, but the whole classpath can't be empty |
 | `min-java` | No | Lowest allowed Java feature version, such as `21` |
 | `max-java` | No | Highest allowed Java feature version |
 | `runtime` | No | `auto` (default), or the path of the Java home to use |

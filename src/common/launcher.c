@@ -291,6 +291,7 @@ static int is_wildcard(const char *entry) {
 
 char *classpath_build(const launcher_config *config, const char *app_dir, char **error) {
 	strlist entries = {0};
+	char *without_jars = NULL;
 	char separators[3] = {';', PLAT_PATH_SEPARATOR, '\0'};
 	for (size_t i = 0; i < config->classpath.count; i++) {
 		char *copy = str_dup(config->classpath.items[i]);
@@ -304,9 +305,11 @@ char *classpath_build(const launcher_config *config, const char *app_dir, char *
 			path[strlen(path) - 2] = '\0'; // the separator and the *
 			strlist jars = {0};
 			plat_list_jars(path, &jars);
+			// adds nothing, as with the java command: a folder for optional jars may be empty
 			if (jars.count == 0) {
-				*error = str_fmt("classpath: no .jar files in %s", path);
-				return NULL;
+				if (!without_jars)
+					without_jars = path;
+				continue;
 			}
 			qsort(jars.items, jars.count, sizeof(char *), compare_strings);
 			for (size_t j = 0; j < jars.count; j++)
@@ -314,7 +317,7 @@ char *classpath_build(const launcher_config *config, const char *app_dir, char *
 		}
 	}
 	if (entries.count == 0) {
-		*error = str_dup("classpath is required");
+		*error = without_jars ? str_fmt("classpath: no .jar files in %s", without_jars) : str_dup("classpath is required");
 		return NULL;
 	}
 	char *result = str_dup(entries.items[0]);

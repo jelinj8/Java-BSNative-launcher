@@ -82,6 +82,11 @@ Check 'missing ini is reported' ($r.Code -eq 2 -and $r.Err -match 'Configuration
 $r = Invoke-App (New-App (Join-Path $work 'badkey') ($basic + "mistake=1`n"))
 Check 'unknown key is reported' ($r.Code -eq 2 -and $r.Err -match 'unknown key: mistake') $r
 
+$dir = Join-Path $work 'emptyext'
+New-Item -ItemType Directory (Join-Path $dir 'lib/ext') -Force | Out-Null
+$r = Invoke-App (New-App $dir "main-class=TestApp`nclasspath=lib/*;lib/ext/*`n")
+Check 'a classpath folder without jars is skipped' ($r.Code -eq 0 -and $r.Out -match 'main finished') $r
+
 $r = Invoke-App (New-App (Join-Path $work 'noclass') "main-class=no.such.Main`nclasspath=lib/*`n")
 Check 'missing main class is reported' ($r.Code -eq 2 -and $r.Err -match 'no.such.Main') $r
 

@@ -208,6 +208,12 @@ static void test_classpath(void) {
 	strlist_add(&missing.classpath, "nothing/*");
 	CHECK(classpath_build(&missing, app, &error) == NULL);
 	CHECK(strstr(error, "no .jar files") != NULL);
+
+	// a folder without jars, or a missing one, is skipped if there is anything else
+	make_dir(plat_join(lib, "ext"));
+	launcher_config optional = {0};
+	strlist_add(&optional.classpath, "lib/ext/*;lib/*;nothing/*");
+	CHECK_STR(classpath_build(&optional, app, &error), str_fmt("%s%c%s", plat_join(lib, "a.jar"), separator, plat_join(lib, "b.jar")));
 }
 
 int main(void) {

@@ -39,7 +39,7 @@
 	</scm>
 
 	<properties>
-		<revision>0.3.0</revision>
+		<revision>0.3.1</revision>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- the binaries GitHub Actions built, bundled by the plugin; scripts/publish-central.ps1 places them here -->
 		<binaries.dir>${maven.multiModuleProjectDirectory}/dist</binaries.dir>
